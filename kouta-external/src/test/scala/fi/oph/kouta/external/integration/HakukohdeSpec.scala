@@ -233,6 +233,20 @@ class HakukohdeSpec
     hakukohteet.length should equal(0)
   }
 
+  "PUT /hakukohde/" should "forward hakukohdeKoodiUri to kouta-backend" in {
+    val koodiUri = "hakukohteetperusopetuksenjalkeinenyhteishaku_1023#1"
+    val request = hakukohde(ParentOid).copy(nimi = Map.empty, hakukohdeKoodiUri = Some(koodiUri))
+
+    addCreateMock(
+      entityName,
+      Map("hakukohdeKoodiUri" -> koodiUri),
+      "kouta-backend.hakukohde",
+      responseStringWithOid(createdOid)
+    )
+
+    create(HakukohdePath, request, parseOid) should equal(createdOid)
+  }
+
   genericCreateTests()
 
   genericUpdateTests()

@@ -63,6 +63,10 @@ import java.util.UUID
     |          type: object
     |          description: Hakukohteen Opintopolussa näytettävä nimi eri kielillä. Kielet on määritetty koulutuksen kielivalinnassa.
     |          $ref: '#/components/schemas/Nimi'
+    |        hakukohdeKoodiUri:
+    |          type: string
+    |          description: Hakukohteen nimen koodi. Pakollinen ammatillisen koulutuksen yhteishaussa. Anna tällöin nimi-kenttään tyhjä objekti.
+    |          example: "hakukohteetperusopetuksenjalkeinenyhteishaku_1023#1"
     |        tarjoaja:
     |          type: string
     |          description: Hakukohteen järjestyspaikan organisaatioOid. Pakollinen julkaistaessa.
@@ -240,7 +244,8 @@ case class Hakukohde(
     hakutapaKoodiUri: Option[String],
     opetuskieliKoodiUrit: Seq[String],
     koulutusasteKoodiUrit: Seq[String],
-    paateltyAlkamiskausi: Option[PaateltyAlkamiskausi]
+    paateltyAlkamiskausi: Option[PaateltyAlkamiskausi],
+    hakukohdeKoodiUri: Option[String] = None
 ) extends PerustiedotWithOid[HakukohdeOid, Hakukohde]  {
   override def withMuokkaaja(oid: UserOid): Hakukohde = this.copy(muokkaaja = oid)
   def withHakukohderyhmat(oids: Seq[HakukohderyhmaOid]): Hakukohde = this.copy(hakukohderyhmat = Some(oids))

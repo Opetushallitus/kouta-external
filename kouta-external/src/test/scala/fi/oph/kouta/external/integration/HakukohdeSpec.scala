@@ -21,6 +21,8 @@ class HakukohdeSpec
     with GenericUpdateTests[Hakukohde]
     with KoutaBackendMock {
 
+  private val KoutaBackendHakukohdePathKey = "kouta-backend.hakukohde"
+
   override val roleEntities       = Seq(Role.Hakukohde)
   val getPath: String             = HakukohdePath
   val entityName: String          = "hakukohde"
@@ -50,7 +52,7 @@ class HakukohdeSpec
     addCreateMock(
       entityName,
       KoutaBackendConverters.convertHakukohde(hakukohde(organisaatioOid)),
-      "kouta-backend.hakukohde",
+      KoutaBackendHakukohdePathKey,
       responseString,
       session,
       responseStatus
@@ -66,7 +68,7 @@ class HakukohdeSpec
     addUpdateMock(
       entityName,
       KoutaBackendConverters.convertHakukohde(hakukohde(oidOrId)),
-      "kouta-backend.hakukohde",
+      KoutaBackendHakukohdePathKey,
       ifUnmodifiedSince,
       session,
       responseString,
@@ -240,7 +242,7 @@ class HakukohdeSpec
     addCreateMock(
       entityName,
       Map("hakukohdeKoodiUri" -> koodiUri),
-      "kouta-backend.hakukohde",
+      KoutaBackendHakukohdePathKey,
       responseStringWithOid(createdOid)
     )
 

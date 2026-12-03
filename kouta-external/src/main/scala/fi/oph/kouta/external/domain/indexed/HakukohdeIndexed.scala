@@ -162,6 +162,7 @@ case class HakukohdeJavaClient @JsonCreator() (
     @JsonProperty("hakuOid") hakuOid: String,
     @JsonProperty("tila") tila: String,
     @JsonProperty("nimi") nimi: Map[String, String] = Map(),
+    @JsonProperty("hakukohde") hakukohde: Option[KoodiES],
     @JsonProperty("hakulomaketyyppi") hakulomaketyyppi: Option[String],
     @JsonProperty("hakulomakeAtaruId") hakulomakeAtaruId: Option[String],
     @JsonProperty("hakulomakeKuvaus") hakulomakeKuvaus: Map[String, String] = Map(),
@@ -203,6 +204,7 @@ case class HakukohdeJavaClient @JsonCreator() (
       hakuOid = HakuOid(hakuOid),
       tila = Julkaisutila.withName(tila),
       nimi = toKielistettyMap(nimi),
+      hakukohde = hakukohde.map(koodi => KoodiUri(koodi.koodiUri)),
       jarjestyspaikka = jarjestyspaikka.map(j => Organisaatio(OrganisaatioOid(j.oid))),
       hakulomaketyyppi = hakulomaketyyppi.map(Hakulomaketyyppi.withName),
       hakulomakeAtaruId = hakulomakeAtaruId.flatMap(id => Try(UUID.fromString(id)).toOption),
@@ -408,7 +410,8 @@ case class HakukohdeIndexed(
     opetuskieliKoodiUrit: Seq[String],
     koulutusasteKoodiUrit: Seq[String],
     hakutapaKoodiUri: Option[String],
-    paateltyAlkamiskausi: Option[PaateltyAlkamiskausi]
+    paateltyAlkamiskausi: Option[PaateltyAlkamiskausi],
+    hakukohde: Option[KoodiUri] = None
 ) {
   def toHakukohde(hakukohderyhmat: Option[Seq[HakukohderyhmaOid]]): Hakukohde = Hakukohde(
     oid = oid,
@@ -417,6 +420,7 @@ case class HakukohdeIndexed(
     hakuOid = hakuOid,
     tila = tila,
     nimi = nimi,
+    hakukohdeKoodiUri = hakukohde.map(_.koodiUri),
     tarjoaja = jarjestyspaikka.map(_.oid),
     hakulomaketyyppi = hakulomaketyyppi,
     hakulomakeAtaruId = hakulomakeAtaruId,

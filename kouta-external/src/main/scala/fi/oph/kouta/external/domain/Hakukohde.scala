@@ -65,7 +65,7 @@ import java.util.UUID
     |          $ref: '#/components/schemas/Nimi'
     |        hakukohdeKoodiUri:
     |          type: string
-    |          description: Hakukohteen nimen koodi. Pakollinen ammatillisen koulutuksen yhteishaussa. Anna tällöin nimi-kenttään tyhjä objekti.
+    |          description: Hakukohteen nimen koodi. Palautetaan, jos hakukohteella on koodi. Pakollinen ammatillisen koulutuksen yhteishaussa. Anna tällöin nimi-kenttään tyhjä objekti.
     |          example: "hakukohteetperusopetuksenjalkeinenyhteishaku_1023#1"
     |        tarjoaja:
     |          type: string

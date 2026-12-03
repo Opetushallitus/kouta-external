@@ -21,6 +21,8 @@ class HakukohdeSpec
     with GenericUpdateTests[Hakukohde]
     with KoutaBackendMock {
 
+  private val KoutaBackendHakukohdePathKey = "kouta-backend.hakukohde"
+
   override val roleEntities       = Seq(Role.Hakukohde)
   val getPath: String             = HakukohdePath
   val entityName: String          = "hakukohde"
@@ -50,7 +52,7 @@ class HakukohdeSpec
     addCreateMock(
       entityName,
       KoutaBackendConverters.convertHakukohde(hakukohde(organisaatioOid)),
-      "kouta-backend.hakukohde",
+      KoutaBackendHakukohdePathKey,
       responseString,
       session,
       responseStatus
@@ -66,7 +68,7 @@ class HakukohdeSpec
     addUpdateMock(
       entityName,
       KoutaBackendConverters.convertHakukohde(hakukohde(oidOrId)),
-      "kouta-backend.hakukohde",
+      KoutaBackendHakukohdePathKey,
       ifUnmodifiedSince,
       session,
       responseString,
@@ -231,6 +233,20 @@ class HakukohdeSpec
 
     hakukohteet = search(DefaultSearchParams.copy(koulutusaste = Some(Set("kansallinenkoulutusluokitus2016koulutusastetaso1_99"))), ophPaakayttajaSessionId)
     hakukohteet.length should equal(0)
+  }
+
+  "PUT /hakukohde/" should "forward hakukohdeKoodiUri to kouta-backend" in {
+    val koodiUri = "hakukohteetperusopetuksenjalkeinenyhteishaku_1023#1"
+    val request = hakukohde(ParentOid).copy(nimi = Map.empty, hakukohdeKoodiUri = Some(koodiUri))
+
+    addCreateMock(
+      entityName,
+      Map("hakukohdeKoodiUri" -> koodiUri),
+      KoutaBackendHakukohdePathKey,
+      responseStringWithOid(createdOid)
+    )
+
+    create(HakukohdePath, request, parseOid) should equal(createdOid)
   }
 
   genericCreateTests()

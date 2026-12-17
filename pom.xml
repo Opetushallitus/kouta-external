@@ -25,23 +25,23 @@
         <maven.compiler.target>21</maven.compiler.target>
         <scala.compat.version>2.12</scala.compat.version>
 
-        <kouta-common.version>3.0.1-SNAPSHOT</kouta-common.version>
+        <kouta-common.version>3.0.3-OY-5952-SNAPSHOT</kouta-common.version>
 
         <!-- Utility properties -->
         <json4s.version>4.0.7</json4s.version>
-        <jackson.version>2.22.0</jackson.version>
+        <jackson.version>2.22.4</jackson.version>
         <!-- jackson-annotations versioidaan eri tahtiin kuin muu jackson (vrt. kouta-backend-parent) -->
         <jackson.annotations.version>2.22</jackson.annotations.version>
         <logback-access.version>2.0.12</logback-access.version>
         <!-- Jetty 12 ja java-cas 2.3.0 edellyttävät slf4j 2.x:ää -->
-        <slf4j.version>2.0.18</slf4j.version>
+        <slf4j.version>2.0.19</slf4j.version>
         <log4j.version>2.26.0</log4j.version>
         <auditlogger.version>9.2.7-SNAPSHOT</auditlogger.version>
 
         <!-- Http related properties -->
         <scalatra.version>3.1.2</scalatra.version>
         <jakarta.servlet-api.version>6.1.0</jakarta.servlet-api.version>
-	<netty.version>4.2.17.Final</netty.version>
+	<netty.version>4.2.21.Final</netty.version>
 
         <!-- Elasticsearch properties -->
         <elastic4sVersion>8.11.5</elastic4sVersion>
@@ -50,7 +50,7 @@
         <!-- Database related properties -->
         <flyway.version>8.5.12</flyway.version>
         <slick.version>3.6.1</slick.version>
-        <jdbc.version>42.7.11</jdbc.version>
+        <jdbc.version>42.7.15</jdbc.version>
 
         <!-- Test properties -->
         <scala-test.version>3.2.19</scala-test.version>
@@ -200,7 +200,7 @@
 	    <dependency>
 		    <groupId>opiskelijavalinnat-utils</groupId>
 		    <artifactId>java-cas</artifactId>
-		    <version>2.3.0-SNAPSHOT</version>
+		    <version>2.3.1-SNAPSHOT</version>
 	    </dependency>
 
             <!-- Elasticsearch dependencies -->
@@ -321,11 +321,11 @@
             </dependency>
 
 
-            <!-- java-cas 2.3.0 on käännetty 3.0.12:ta vasten (mm. Builder.setHttp2Enabled) -->
+            <!-- java-cas 2.3.1 on käännetty 3.0.14:ää vasten (mm. Builder.setHttp2Enabled) -->
             <dependency>
                 <groupId>org.asynchttpclient</groupId>
                 <artifactId>async-http-client</artifactId>
-                <version>3.0.12</version>
+                <version>3.0.15</version>
 		<exclusions>
                     <exclusion>
                         <groupId>io.netty</groupId>
@@ -400,6 +400,16 @@
             <dependency>
                 <groupId>io.netty</groupId>
                 <artifactId>netty-handler</artifactId>
+		<version>${netty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-codec-base</artifactId>
+		<version>${netty.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.netty</groupId>
+                <artifactId>netty-codec-compression</artifactId>
 		<version>${netty.version}</version>
             </dependency>
             <dependency>
@@ -604,7 +614,7 @@
             <dependency>
                 <groupId>com.google.guava</groupId>
                 <artifactId>guava</artifactId>
-                <version>26.0-jre</version>
+                <version>33.7.2-jre</version>
             </dependency>
             <dependency>
                 <groupId>com.google.errorprone</groupId>
